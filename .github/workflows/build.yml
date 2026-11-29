@@ -12,9 +12,16 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Setup Theos
-        uses: theos/setup-theos@v2
+        run: |
+          mkdir -p $HOME/theos
+          curl -L https://github.com | tar -xJ -C $HOME/theos
+          curl -LO https://github.com
+          unzip -q master.zip
+          mv sdks-master/*.sdk $HOME/theos/sdks/
 
       - name: Build Package
+        env:
+          THEOS: ${{ runner.home }}/theos
         run: make package FINALPACKAGE=1
 
       - name: Upload DEB
