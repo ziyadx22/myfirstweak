@@ -13,9 +13,9 @@ jobs:
 
       - name: Setup Theos
         run: |
-          mkdir -p $HOME/theos
-          curl -L https://github.com | tar -xJ -C $HOME/theos
-          curl -LO https://github.com
+          DOMAIN="github.com"
+          git clone --recursive "https://${DOMAIN}/theos/theos.git" $HOME/theos
+          curl -LO "https://${DOMAIN}/theos/sdks/archive/master.zip"
           unzip -q master.zip
           mv sdks-master/*.sdk $HOME/theos/sdks/
 
