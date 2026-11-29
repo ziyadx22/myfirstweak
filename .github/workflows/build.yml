@@ -1,0 +1,30 @@
+name: Build Tweak
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Theos
+        run: |
+          git clone --recursive https://github.com $HOME/theos
+          curl -LO https://github.com
+          unzip master.zip
+          mv sdks-master/*.sdk $HOME/theos/sdks/
+
+      - name: Build Package
+        env:
+          THEOS: ${{ runner.home }}/theos
+        run: make package FINALPACKAGE=1
+
+      - name: Upload DEB
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tweak-DEB
+          path: packages/*.deb
