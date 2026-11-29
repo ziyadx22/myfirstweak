@@ -1,0 +1,9 @@
+Package: com.test.myfirsttweak
+Name: MyFirstTweak
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: My first test tweak
+Maintainer: Developer
+Author: Developer
+Section: Tweaks
+Depends: mobilesubstrate
