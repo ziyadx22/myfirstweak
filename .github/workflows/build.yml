@@ -13,6 +13,7 @@ jobs:
 
       - name: Setup Theos
         run: |
+          brew install ldid dpkg
           DOMAIN="github.com"
           git clone --recursive "https://${DOMAIN}/theos/theos.git" $HOME/theos
           mkdir -p $HOME/theos/sdks
