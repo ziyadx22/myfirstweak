@@ -2,16 +2,27 @@
 
 %hook UIViewController
 
-- (void)viewDidAppear:(BOOL)animated {
+- (void)viewDidLayoutSubviews {
     %orig;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"تم الحقن بنجاح!"
-                                                                       message:@"هذا اختبار لعمل ملف الحقن على تطبيقك."
-                                                                preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"حسناً" style:UIAlertActionStyleDefault handler:nil]];
-        [self presentViewController:alert animated:YES completion:nil];
-    });
+    
+    // التحقق من عدم تكرار الطبقة اللونية
+    for (CALayer *layer in self.view.layer.sublayers) {
+        if ([layer.name isEqualToString:@"CustomBlueWhiteGradient"]) {
+            layer.frame = self.view.bounds;
+            return;
+        }
+    }
+    
+    // إنشاء تدرج لوني بين الأزرق والأبيض
+    CAGradientLayer *gradient = [CAGradientLayer layer];
+    gradient.name = @"CustomBlueWhiteGradient";
+    gradient.frame = self.view.bounds;
+    gradient.colors = @[
+        (id)[UIColor systemBlueColor].CGColor,
+        (id)[UIColor whiteColor].CGColor
+    ];
+    
+    [self.view.layer insertSublayer:gradient atIndex:0];
 }
 
 %end
