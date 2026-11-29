@@ -7,13 +7,18 @@
 @implementation SaveButtonHandler
 
 + (void)saveCurrentScreen {
-    // التقاط صورة للشاشة الحالية للتطبيق التجريبي
     UIWindow *keyWindow = nil;
-    for (UIWindow *window in [UIApplication sharedApplication].windows) {
-        if (window.isKeyWindow) {
-            keyWindow = window;
-            break;
+    for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+        if ([scene isKindOfClass:[UIWindowScene class]] && scene.activationState == UISceneActivationStateForegroundActive) {
+            UIWindowScene *windowScene = (UIWindowScene *)scene;
+            for (UIWindow *window in windowScene.windows) {
+                if (window.isKeyWindow) {
+                    keyWindow = window;
+                    break;
+                }
+            }
         }
+        if (keyWindow) break;
     }
     
     if (!keyWindow) return;
@@ -23,7 +28,6 @@
     UIImage *capturedImage = UIGraphicsGetImageFromCurrentImageContext();
     UIGraphicsEndImageContext();
     
-    // حفظ الصورة في ألبوم الصور
     if (capturedImage) {
         UIImageWriteToSavedPhotosAlbum(capturedImage, nil, nil, nil);
         
