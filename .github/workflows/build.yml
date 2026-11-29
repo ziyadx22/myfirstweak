@@ -16,7 +16,7 @@ jobs:
           DOMAIN="github.com"
           git clone --recursive "https://${DOMAIN}/theos/theos.git" $HOME/theos
           curl -LO "https://${DOMAIN}/theos/sdks/archive/master.zip"
-          unzip -q master.zip
+          ditto -x -k master.zip .
           mv sdks-master/*.sdk $HOME/theos/sdks/
 
       - name: Build Package
