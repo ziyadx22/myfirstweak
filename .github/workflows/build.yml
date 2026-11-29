@@ -15,14 +15,13 @@ jobs:
         run: |
           DOMAIN="github.com"
           git clone --recursive "https://${DOMAIN}/theos/theos.git" $HOME/theos
-          curl -LO "https://${DOMAIN}/theos/sdks/archive/master.zip"
-          ditto -x -k master.zip .
-          mv sdks-master/*.sdk $HOME/theos/sdks/
+          mkdir -p $HOME/theos/sdks
+          cp -r "$(xcrun --sdk iphoneos --show-sdk-path)" $HOME/theos/sdks/
 
       - name: Build Package
-        env:
-          THEOS: ${{ runner.home }}/theos
-        run: make package FINALPACKAGE=1
+        run: |
+          export THEOS=$HOME/theos
+          make package FINALPACKAGE=1
 
       - name: Upload DEB
         uses: actions/upload-artifact@v4
